@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Solver</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f172a;
+    color:white;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:400px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.5);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    color:#22c55e;
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🧮 Math Solver</h1>
+
+<input
+id="expression"
+placeholder="Example: (5+8)*10, sqrt(144), sin(45 deg)">
+
+<button onclick="solveMath()">Solve</button>
+
+<h2 id="result">Answer:</h2>
+
+</div>
+
+<script>
+
+function solveMath(){
+
+let exp=document.getElementById("expression").value;
+
+try{
+
+let answer=math.evaluate(exp);
+
+document.getElementById("result").innerHTML="Answer: "+answer;
+
+}
+catch{
+
+document.getElementById("result").innerHTML="❌ Invalid Expression";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
